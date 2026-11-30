@@ -347,7 +347,7 @@ GameObject:
   - component: {fileID: 689666560200253726}
   - component: {fileID: 1365455023619059283}
   m_Layer: 0
-  m_Name: Table
+  m_Name: SmallTable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

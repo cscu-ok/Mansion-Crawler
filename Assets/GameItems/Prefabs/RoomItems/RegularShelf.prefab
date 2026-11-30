@@ -795,7 +795,7 @@ GameObject:
   - component: {fileID: 392717524021798343}
   - component: {fileID: 1829002548177101174}
   m_Layer: 0
-  m_Name: Shelf
+  m_Name: RegularShelf
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
