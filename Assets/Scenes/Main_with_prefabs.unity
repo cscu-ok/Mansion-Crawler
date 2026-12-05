@@ -1412,6 +1412,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2842784968412163938, guid: 376148fa975d0b24698b947f2d26e288, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.61
+      objectReference: {fileID: 0}
+    - target: {fileID: 2842784968412163938, guid: 376148fa975d0b24698b947f2d26e288, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.012
+      objectReference: {fileID: 0}
     - target: {fileID: 4237079647922247967, guid: 376148fa975d0b24698b947f2d26e288, type: 3}
       propertyPath: m_Name
       value: Room1
