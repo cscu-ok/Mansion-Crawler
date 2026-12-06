@@ -28,12 +28,10 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        float? yaw = null;
-        if (inputMovement.x > 0) yaw = 270f;
-        else if (inputMovement.x < 0) yaw = 90f;
-        else if (inputMovement.y > 0) yaw = 180f;
-        else if (inputMovement.y < 0) yaw = 0f;
-        if (yaw.HasValue) rb.MoveRotation(Quaternion.Euler(0f, yaw.Value, 0f));
+        if (inputMovement.x > 0) rb.MoveRotation(Quaternion.Euler(0f, 270f, 0f));
+        else if (inputMovement.x < 0) rb.MoveRotation(Quaternion.Euler(0f, 90f, 0f));
+        else if (inputMovement.y > 0) rb.MoveRotation(Quaternion.Euler(0f, 180f, 0f));
+        else if (inputMovement.y < 0) rb.MoveRotation(Quaternion.Euler(0f, 0f, 0f));
 
         Vector3 moveDirection = (Vector3.right * inputMovement.x + Vector3.forward * inputMovement.y).normalized;
         Vector3 velocity = moveDirection * moveSpeed;
