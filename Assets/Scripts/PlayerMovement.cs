@@ -11,29 +11,33 @@ public class PlayerMovement : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody>();
+
+        rb.constraints |= RigidbodyConstraints.FreezeRotation;
+        rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
     }
 
     void Update()
     {
-        // Player orientation
         inputMovement.x = Input.GetAxisRaw("Horizontal");
         inputMovement.y = Input.GetAxisRaw("Vertical");
 
-        // Player rotation
-        if (inputMovement.x > 0) transform.eulerAngles = new Vector3(0, 270, 0);
-        else if (inputMovement.x < 0) transform.eulerAngles = new Vector3(0, 90, 0);
-        else if (inputMovement.y > 0) transform.eulerAngles = new Vector3(0, 180, 0);
-        else if (inputMovement.y < 0) transform.eulerAngles = new Vector3(0, 0, 0);
-
-        // Player animation condition
         bool isWalking = inputMovement.x != 0 || inputMovement.y != 0;
         animator.SetBool("isWalking", isWalking);
     }
 
     void FixedUpdate()
     {
-        // Player movement
+        float? yaw = null;
+        if (inputMovement.x > 0) yaw = 270f;
+        else if (inputMovement.x < 0) yaw = 90f;
+        else if (inputMovement.y > 0) yaw = 180f;
+        else if (inputMovement.y < 0) yaw = 0f;
+        if (yaw.HasValue) rb.MoveRotation(Quaternion.Euler(0f, yaw.Value, 0f));
+
         Vector3 moveDirection = (Vector3.right * inputMovement.x + Vector3.forward * inputMovement.y).normalized;
-        rb.MovePosition(rb.position + moveDirection * moveSpeed * Time.fixedDeltaTime);
+        Vector3 velocity = moveDirection * moveSpeed;
+        velocity.y = rb.linearVelocity.y;
+        rb.linearVelocity = velocity;
     }
 }
