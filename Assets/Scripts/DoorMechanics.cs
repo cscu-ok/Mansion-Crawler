@@ -24,7 +24,7 @@ public class DoorMechanics : MonoBehaviour
             else
             {
                 doorDialogue.SetActive(true);
-                Invoke(nameof(setDoorDialogueFalse), 3f);
+                Invoke(nameof(setDoorDialogueFalse), 1f);
             }
         }
     }
